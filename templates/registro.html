@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Novo Atendimento - SCA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>Universidade Universo Salgado de Oliveira</h1>
+        <p>Sistema de Controle de Atendimento</p>
+    </header>
+
+    <main class="container">
+
+        <h2>Novo Atendimento</h2>
+
+        <form action="/salvar-atendimento" method="POST">
+
+            <section class="card">
+                <h3>Dados do Aluno</h3>
+
+                <label>Nome completo:</label>
+                <input type="text" name="nome_aluno" required>
+
+                <label>Matrícula:</label>
+                <input type="text" name="matricula" required>
+
+                <label>Curso:</label>
+                <input type="text" name="curso" required>
+            </section>
+
+            <section class="card">
+
+                <h3>Dados do Funcionário</h3>
+
+                <label>Número do PC utilizado:</label>
+                <input type="number" name="numero_pc" min="1" required>
+
+                <label>Data</label>
+                <input type="date" name="data_uso" required>
+                
+                <label>Nome do funcionário:</label>
+                <input type="text" name="funcionario" required>
+
+                <label>Hora de início:</label>
+                <input type="time" name="hora_inicio" required>
+
+                <label>Hora de término:</label>
+                <input type="time" name="hora_fim">
+            </section>
+
+            <button type="submit">Salvar atendimento</button>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>

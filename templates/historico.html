@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Histórico de Atendimentos</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="pagina-historico">
+
+    <header class="topo-historico">
+        <div class="topo-conteudo">
+            <div>
+                <span class="identificacao">SISTEMA DE ATENDIMENTO</span>
+                <h1>Histórico de Atendimentos</h1>
+                <p>Consulte e gerencie os registros realizados.</p>
+            </div>
+
+            <a href="/" class="botao-voltar">← Painel inicial</a>
+        </div>
+    </header>
+
+    <main class="historico-container">
+
+        <section class="resumo-historico">
+
+            <div class="resumo-card">
+                <span>Total de atendimentos</span>
+                <strong id="total-filtrado">{{ registros|length }}</strong>
+                <small>Registros armazenados</small>
+            </div>
+
+            <div class="resumo-card">
+                <span>Organização</span>
+                <strong>Recentes</strong>
+                <small>Primeiro os últimos registros</small>
+            </div>
+
+        </section>
+
+        <section class="area-registros">
+
+            <div class="titulo-registros">
+                <div>
+                    <h2>Registros cadastrados</h2>
+                    <p>Consulte as informações de cada atendimento.</p>
+                </div>
+            </div>
+
+
+            <div class="filtros-historico">
+
+                <div class="filtro-item filtro-principal">
+                    <label for="pesquisa">Aluno ou matrícula</label>
+                    <input type="text" id="pesquisa" placeholder="Digite o nome ou matrícula...">
+                </div>
+
+                <div class="filtro-item">
+                    <label for="filtro-data">Data do atendimento</label>
+                    <input type="date" id="filtro-data">
+                </div>
+
+                <div class="filtro-item">
+                    <label for="filtro-funcionario">Funcionário</label>
+                    <input type="text" id="filtro-funcionario" placeholder="Nome do funcionário...">
+                </div>
+
+                <div class="filtro-item">
+                    <label for="filtro-pc">Número do PC</label>
+                    <input type="number" id="filtro-pc" min="1" placeholder="Ex.: 08">
+                </div>
+
+                <button type="button" id="limpar-filtros" class="botao-limpar">
+                    Limpar filtros
+                </button>
+
+            </div>
+
+
+            <div class="lista-registros" id="lista-registros">
+
+                {% for registro in registros %}
+
+                <article class="registro-card" data-search="{{ registro.nome_aluno }} {{ registro.matricula }}"
+                    data-date="{{ registro.data_registro }}" data-employee="{{ registro.funcionario }}"
+                    data-pc="{{ registro.numero_pc }}">
+
+                    <div class="registro-topo">
+
+                        <div class="registro-identidade">
+                            <span class="registro-id">
+                                ATENDIMENTO #{{ registro.id }}
+                            </span>
+
+                            <h3>{{ registro.nome_aluno }}</h3>
+
+                            <span class="registro-matricula">
+                                Matrícula: {{ registro.matricula }}
+                            </span>
+                        </div>
+
+                        <div class="registro-pc">
+                            <span>COMPUTADOR</span>
+                            <strong>PC {{ registro.numero_pc }}</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="registro-detalhes">
+
+                        <div class="detalhe">
+                            <span>CURSO</span>
+                            <strong>{{ registro.curso }}</strong>
+                        </div>
+
+                        <div class="detalhe">
+                            <span>FUNCIONÁRIO</span>
+                            <strong>{{ registro.funcionario }}</strong>
+                        </div>
+
+                        <div class="detalhe">
+                            <span>DATA</span>
+                            <strong>{{ registro.data_registro }}</strong>
+                        </div>
+
+                        <div class="detalhe">
+                            <span>HORÁRIO</span>
+                            <strong>
+                                {{ registro.hora_inicio }}
+                                às
+                                {{ registro.hora_fim or "Não informado" }}
+                            </strong>
+                        </div>
+
+                    </div>
+
+                    <div class="registro-acoes">
+
+                        <a href="{{ url_for('editar_atendimento', id=registro.id) }}" class="botao-editar">
+                            ✎ Editar registro
+                        </a>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="mensagem-vazia" id="sem-resultados" {% if registros %}style="display: none;" {% endif %}>
+
+                <span>▤</span>
+                <h3>Nenhum atendimento encontrado</h3>
+                <p>Cadastre um atendimento ou tente outra pesquisa.</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const pesquisa = document.getElementById("pesquisa");
+        const filtroData = document.getElementById("filtro-data");
+        const filtroFuncionario = document.getElementById("filtro-funcionario");
+        const filtroPc = document.getElementById("filtro-pc");
+
+        const botaoLimpar = document.getElementById("limpar-filtros");
+
+        const registros = document.querySelectorAll(".registro-card");
+        const mensagemVazia = document.getElementById("sem-resultados");
+        const contador = document.getElementById("total-filtrado");
+
+
+        function aplicarFiltros() {
+
+            const nomeOuMatricula = pesquisa.value.toLowerCase().trim();
+            const dataSelecionada = filtroData.value;
+            const funcionarioSelecionado = filtroFuncionario.value.toLowerCase().trim();
+            const pcSelecionado = filtroPc.value.trim();
+
+            let encontrados = 0;
+
+            registros.forEach(function (registro) {
+
+                const aluno = registro.dataset.search.toLowerCase();
+                const funcionario = registro.dataset.employee.toLowerCase();
+                const pc = registro.dataset.pc;
+
+                const partesData = registro.dataset.date.split("/");
+
+                const dataBanco =
+                    partesData[2] + "-" +
+                    partesData[1].padStart(2, "0") + "-" +
+                    partesData[0].padStart(2, "0");
+
+                const correspondeAluno =
+                    aluno.includes(nomeOuMatricula);
+
+                const correspondeData =
+                    !dataSelecionada || dataBanco === dataSelecionada;
+
+                const correspondeFuncionario =
+                    funcionario.includes(funcionarioSelecionado);
+
+                const correspondePc =
+                    !pcSelecionado || pc === pcSelecionado;
+
+                const mostrar =
+                    correspondeAluno &&
+                    correspondeData &&
+                    correspondeFuncionario &&
+                    correspondePc;
+
+                registro.style.display = mostrar ? "block" : "none";
+
+                if (mostrar) {
+                    encontrados++;
+                }
+
+            });
+
+            contador.textContent = encontrados;
+
+            mensagemVazia.style.display =
+                encontrados === 0 ? "block" : "none";
+        }
+
+
+        pesquisa.addEventListener("input", aplicarFiltros);
+        filtroData.addEventListener("change", aplicarFiltros);
+        filtroFuncionario.addEventListener("input", aplicarFiltros);
+        filtroPc.addEventListener("input", aplicarFiltros);
+
+
+        botaoLimpar.addEventListener("click", function () {
+
+            pesquisa.value = "";
+            filtroData.value = "";
+            filtroFuncionario.value = "";
+            filtroPc.value = "";
+
+            aplicarFiltros();
+
+        });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SCA - Sistema de Atendimento</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>SCA</h1>
+        <p>Sistema de Controle de Atendimento</p>
+    </header>
+
+    <main class="container">
+
+        <section class="boas-vindas">
+            <h2>Painel Administrativo</h2>
+            <p>Bem-vindo ao sistema de atendimento da faculdade.</p>
+        </section>
+
+        <section class="opcoes">
+
+            <div class="card">
+                <h3>Novo Atendimento</h3>
+                <p>Registrar um novo atendimento.</p>
+                <a href="/novo-atendimento">Acessar</a>
+            </div>
+
+            <div class="card">
+                <h3>Histórico</h3>
+                <p>Consultar atendimentos anteriores.</p>
+                <a href="/historico">Acessar</a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SCA - Sistema Administrativo</p>
+    </footer>
+
+</body>
+</html>

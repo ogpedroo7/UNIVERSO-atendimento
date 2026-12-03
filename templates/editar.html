@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Editar Registro</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <h1>Editar Registro do Aluno</h1>
+    </header>
+
+    <main class="container">
+
+        <form method="POST">
+
+            <section class="card">
+
+                <h2>Dados do Aluno</h2>
+
+                <label>Nome completo:</label>
+                <input type="text" name="nome_aluno" value="{{ registro.nome_aluno }}" required>
+
+                <label>Matrícula:</label>
+                <input type="text" name="matricula" value="{{ registro.matricula }}" required>
+
+                <label>Número do PC:</label>
+                <input type="number" name="numero_pc" min="1" value="{{ registro.numero_pc }}" required>
+
+                <label>Curso:</label>
+                <input type="text" name="curso" value="{{ registro.curso }}" required>
+
+            </section>
+
+
+            <section class="card">
+
+                <h2>Horários do Atendimento</h2>
+
+                <label>Hora de início:</label>
+                <input type="time" name="hora_inicio" value="{{ registro.hora_inicio }}" required>
+
+                <label>Hora de término:</label>
+                <input type="time" name="hora_fim" value="{{ registro.hora_fim or '' }}">
+
+            </section>
+
+
+            <button type="submit">
+                Salvar alterações
+            </button>
+
+            <a href="/historico">Cancelar</a>
+
+        </form>
+
+    </main>
+
+</body>
+
+</html>
