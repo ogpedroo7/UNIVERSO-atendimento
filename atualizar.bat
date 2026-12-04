@@ -2,7 +2,7 @@
 cd /c "%~dp0"
 
 echo. 
-echo === Salvando alteracoes do SCE ===
+echo === Salvando alteracoes do SCA ===
 git add .
 
 git diff --cached --quiet
@@ -12,7 +12,7 @@ if %errorlevel%==0 (
     exit /b 0
 )
 
-git commit -m "Atualizacao do SCE"
+git commit -m "Atualizacao do SCA"
 if errorlevel 1 (
     echo erro ao criar commit.
     pause
